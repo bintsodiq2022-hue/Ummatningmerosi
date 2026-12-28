@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qirq hadis: test</title>
+  <style>
+    :root{--bg:#eef3f1;--card:#fff;--ink:#14302c;--mute:#566d68;--line:#cbdad5;--main:#0f5e54;--on:#fff;--gold:#b58a2b;--ok:#dcf1e1;--okl:#2c8a4b;--no:#fbe3e3;--nol:#b83c3c}
+    @media(prefers-color-scheme:dark){:root{--bg:#0c1d1b;--card:#132a27;--ink:#e6f0ed;--mute:#9bb3ad;--line:#2b4a45;--main:#58c2ae;--on:#08201c;--gold:#dcb45c;--ok:#173d27;--okl:#5cc27e;--no:#44211f;--nol:#e57878}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 48px}header{text-align:center;border-bottom:3px double var(--gold);padding-bottom:14px}h1{margin:0;font-size:1.5rem}.mute{color:var(--mute);font-size:.92rem}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 13px}button[aria-pressed=true],.primary{background:var(--main);color:var(--on);border-color:var(--main)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.opt{display:block;width:100%;text-align:left;margin:8px 0}.opt.ok{background:var(--ok);border-color:var(--okl)}.opt.no{background:var(--no);border-color:var(--nol)}.bar{height:6px;background:var(--line);border-radius:4px;margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>Qirq hadis: 1-16-hadislar testi</h1><p class="mute">Savollar, javoblar va qisqa izohlar</p></header>
+  <div class="nav" id="tabs"></div>
+  <section class="card" id="box" aria-live="polite"></section>
+</main>
+<script>
+const GROUPS=[
+{name:"1-8-hadislar",items:[
+["Imom Navaviy qachon tug'ilgan?",["Hijriy 676 yil","Hijriy 631 yil","Hijriy 1406 yil"],1,"U muharram oyida, Navo shahrida tug'ilgan."],
+["Birinchi hadisni qaysi sahoba rivoyat qilgan?",["Abu Hurayra","Umar ibn Xattob","Ibn Mas'ud"],1,"Sahih yo'l bilan faqat Umar roziyallohu anhudan rivoyat qilingan."],
+["«Innama» lafzi nimani ifodalaydi?",["Savolni","Hukmni cheklashni","Shubhani"],1,"Hukm zikr qilingan narsaga sobit bo'lib, boshqasidan nafiy qilinadi."],
+["Islom, iymon va ehson haqida so'ragan odam kim edi?",["Dihya Kalbiy","Jibril alayhissalom","Madinlik bir musofir"],1,"U sahobalarga dinlarini o'rgatish uchun kelgan."],
+["Ehson nima?",["Kambag'allarga ko'p sadaqa berish","Allohni ko'rib turgandek ibodat qilish","Na'l namozlarini ko'paytirish"],1,"Uni ko'ra bilmasang, U seni ko'rib turadi."],
+["Iymon arkonlari nechta?",["Beshta","Oltita","Uchta"],1,"Alloh, farishtalar, kitoblar, payg'ambarlar, oxirat kuni va qadar."],
+["3-hadisni qaysi sahoba rivoyat qilgan?",["Umar ibn Xattob","Abdulloh ibn Umar","Abu Hurayra"],1,"Buxoriy va Muslim rivoyati."],
+["Darsga ko'ra oltinning zakot nisobi qancha?",["40 gramm sof oltin","85 gramm sof oltin","595 gramm sof oltin"],1,"Nisobga yetsa, qirqdan biri beriladi."],
+["150 ta qo'ydan qancha zakot beriladi?",["1 ta qo'y","2 ta qo'y","3 ta qo'y"],1,"121-200 oralig'ida 2 ta qo'y."],
+["4-hadisni kim rivoyat qilgan?",["Abdulloh ibn Mas'ud","Abdulloh ibn Umar","Anas ibn Molik"],0,"Buxoriy va Muslim rivoyati."],
+["Nutfa, alaqa va muzgha bosqichlarining har biri qancha?",["40 kundan","40 haftadan","120 kundan"],0,"Jami 120 kun."]
+]},
+{name:"9-16-hadislar",items:[
+["9-hadisni kim rivoyat qilgan?",["Imron ibn Husayn","Abu Hurayra","Jobir"],1,"Ismi Abdurrahmon ibn Sakhr."],
+["10-hadisga ko'ra Alloh nimani qabul qiladi?",["Har qanday katta sadaqani","Faqat pokiza narsani","Faqat kamyob narsani"],1,"Alloh pokdir; harom luqma duo ijobatiga to'siq."],
+["Qarzdor harom kasbdan topib qarzini to'lsa, haqdorga nima?",["Olishi mutlaqo harom","O'z haqqini olishi halal","Yarmini olishi shart"],1,"Kasb gunohi qarzdorning zimmasida."],
+["11-hadisni kim rivoyat qilgan?",["Husayn ibn Ali","Hasan ibn Ali","Abu Hurayra"],1,"Tirmiziy va Nasoi rivoyati."],
+["Insonning islomining husni nimada?",["Hamma ishga aralashish","O'ziga beho'da narsalarni tark qilish","Ko'p gapirish"],1,"12-hadis mazmuni."],
+["Aniq ishonch haqidagi qoida qanday?",["Har qanday gumon bilan ketadi","Gumon tufayli bekor bo'lmaydi","Faqat tahoratda e'tiborli"],1,"Fiqhning ko'p boblarida qo'llaniladi."],
+["13-hadisni kim rivoyat qilgan?",["Abu Hurayra","Anas ibn Molik","Muoz ibn Jabal"],1,"Kuniyasi Abu Hamza."],
+["Hasad nima?",["O'ziga ham shunday ne'mat so'rash","Birodaridagi ne'mat yo'qolishini istash","Ne'matga shukr qilish"],1,"O'ziga ham tilash esa havos."],
+["14-hadisdagi jazo hukmlarini kim ijro etadi?",["Guvoh bo'lgan har bir inson","Hokim va uning amri bilan","Mahalla ahli"],1,"Shaxslarga o'zbekchilik joiz emas."],
+["Allohga va oxiratga iymon keltirgan kishi nima qilsin?",["Ko'p bahslashsin","Yaxshi gapirsin yoki jim tursin","Hamma eshitganini aytsin"],1,"15-hadis mazmuni."],
+["G'azab kelganda tik turgan kishi nima qilsin?",["Yursin","O'tirsin","Baland gapirsin"],1,"Bosilmasa, yotsin."],
+["Haqiqiy kuchli kim?",["Kurashda hammani yenggan","G'azab paytida o'zini tutgan","Bahsda g'olib chiqqan"],1,"G'azab javobgarlikni soqit qilmaydi."]
+]}
+];
+const box=document.getElementById("box"),tabs=document.getElementById("tabs");
+let active=0,list=[],idx=0,score=0,wrong=[];
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(items){list=mix(items);idx=score=0;wrong=[];render()}
+function render(){
+box.textContent="";
+if(idx>=list.length){const pct=Math.round(score/list.length*100);const h=document.createElement("h2");h.textContent=`Natija: ${score} / ${list.length} (${pct}%)`;box.append(h);if(wrong.length){const b=document.createElement("button");b.className="primary opt";b.textContent=`Xatolarni takrorlash (${wrong.length})`;b.onclick=()=>start(wrong);box.append(b)}const r=document.createElement("button");r.className="opt";r.textContent="Qayta boshlash";r.onclick=()=>start(GROUPS[active].items);box.append(r);return}
+const [q,opts,ans,note]=list[idx];
+const m=document.createElement("p");m.className="mute";m.textContent=`Savol ${idx+1} / ${list.length} · To'g'ri: ${score}`;box.append(m);
+const bar=document.createElement("div");bar.className="bar";const i=document.createElement("i");i.style.width=(idx/list.length*100)+"%";bar.append(i);box.append(bar);
+const h=document.createElement("h2");h.textContent=q;box.append(h);
+opts.forEach((t,k)=>{
+const b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=()=>{
+box.querySelectorAll("button.opt").forEach((x,j)=>{x.disabled=true;if(j===ans){x.classList.add("ok");x.textContent="✓ "+opts[ans]}});
+if(k===ans)score++;else{wrong.push(list[idx]);b.classList.add("no");b.textContent="✗ "+t}
+const p=document.createElement("p");p.textContent=(k===ans?"To'g'ri! ":"Noto'g'ri. ")+note;box.append(p);
+const n=document.createElement("button");n.className="primary";n.textContent=idx+1<list.length?"Keyingi savol":"Natija";n.onclick=()=>{idx++;render()};box.append(n)};
+box.append(b)});
+}
+GROUPS.forEach((g,i)=>{const b=document.createElement("button");b.textContent=g.name;b.onclick=()=>{active=i;[...tabs.children].forEach((x,j)=>x.setAttribute("aria-pressed",i===j));start(g.items)};tabs.append(b)});
+tabs.children[0].setAttribute("aria-pressed",true);start(GROUPS[0].items);
+</script>
+</body>
+</html>
